@@ -71,7 +71,7 @@ function load(): AppState {
   }
 }
 
-let state: AppState = defaultState();
+let state: AppState = load();
 const listeners = new Set<() => void>();
 
 function persist(): void {
