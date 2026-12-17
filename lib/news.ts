@@ -134,7 +134,11 @@ async function fetchFeed(sourceId: string): Promise<{ items: NewsItem[]; error?:
         id: stableId(link),
         title,
         link,
-        description: description.replace(/<[^>]+>/g, " ").slice(0, 220),
+        description: description
+          .replace(/<[^>]+>/g, " ") // вычищаем HTML-теги
+          .replace(/\s+/g, " ") // схлопываем пробелы
+          .trim()
+          .slice(0, 220),
         sourceId: source.id,
         sourceName: source.name,
         publishedAt,

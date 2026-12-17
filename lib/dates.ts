@@ -59,14 +59,19 @@ export function ageFromBirth(birthKey: string, at: Date = new Date()): number {
   return age;
 }
 
-/** Дней до ближайшего дня рождения (0 — сегодня). */
+/**
+ * Дней до ближайшего дня рождения (0 — сегодня).
+ * Календарная конвенция: считаем между датами (с полуночи), без времени суток —
+ * иначе «сегодня 23:59» давало бы день меньше.
+ */
 export function daysUntilBirthday(birthKey: string, at: Date = new Date()): number {
   const b = fromKey(birthKey);
-  let next = new Date(at.getFullYear(), b.getMonth(), b.getDate());
-  if (toKey(next) !== toKey(at) && next.getTime() < at.getTime()) {
-    next = new Date(at.getFullYear() + 1, b.getMonth(), b.getDate());
+  const atDay = new Date(at.getFullYear(), at.getMonth(), at.getDate());
+  let next = new Date(atDay.getFullYear(), b.getMonth(), b.getDate());
+  if (next.getTime() < atDay.getTime()) {
+    next = new Date(atDay.getFullYear() + 1, b.getMonth(), b.getDate());
   }
-  return Math.round((next.getTime() - at.getTime()) / 86400000);
+  return Math.round((next.getTime() - atDay.getTime()) / 86400000);
 }
 
 function plural(n: number, one: string, few: string, many: string): string {
@@ -87,7 +92,8 @@ export function pluralYears(n: number): string {
 
 /** Относительное время: "только что", "12 мин назад", "3 ч назад", "17 дек". */
 export function relativeTime(ts: number): string {
-  const diffMin = Math.max(0, Math.round((Date.now() - ts) / 60000));
+  // floor: до 1 минуты включительно — «только что» (30 сек не «1 мин назад»)
+  const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
   if (diffMin < 1) return "только что";
   if (diffMin < 60) return `${diffMin} мин назад`;
   const hours = Math.round(diffMin / 60);
