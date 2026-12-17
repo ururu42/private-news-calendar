@@ -100,11 +100,7 @@ export function dailyInstallation(dateKey: string): DailyInstallation {
 /** Гороскоп на выбранный день для знака — 2–3 предложения, детерминировано. */
 export function horoscopeFor(signId: string, dateKey: string): string {
   const seed = `${signId}|${dateKey}`;
-  const rnd = (() => {
-    let i = seededInt(`${seed}|count`, 2, 3);
-    return { i };
-  })();
-  const n = rnd.i;
+  const n = seededInt(`${seed}|count`, 2, 3);
   const start = seededInt(`${seed}|start`, 0, HOROSCOPE_SENTENCES.length - 1);
   const parts: string[] = [];
   for (let k = 0; k < n; k++) {

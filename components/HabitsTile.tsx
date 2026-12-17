@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Tile, EmptyState } from "./ui";
 import {
   useAppState,
@@ -14,7 +14,6 @@ import {
   fromKey,
   pluralDays,
   toKey,
-  todayKey,
 } from "@/lib/dates";
 
 /** Серия подряд идущих дней с отметками (до текущего дня включительно). */

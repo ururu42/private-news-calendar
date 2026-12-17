@@ -19,7 +19,7 @@ interface MarkedItem extends ScoredItem {
 
 export default function NewsTile() {
   const state = useAppState();
-  const interests = state.profile?.interests ?? [];
+  const interests = useMemo(() => state.profile?.interests ?? [], [state.profile]);
 
   const [data, setData] = useState<NewsResponse | null>(null);
   const [loading, setLoading] = useState(true);
